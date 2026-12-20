@@ -12,7 +12,11 @@ from homeassistant.core import Event, HomeAssistant, callback, CoreState
 from homeassistant.exceptions import ConfigEntryError, ConfigEntryNotReady
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 from homeassistant.helpers.device_registry import format_mac
-from homeassistant.helpers.entity_registry import async_get, async_migrate_entries
+from homeassistant.helpers.entity_registry import (
+    async_entries_for_config_entry,
+    async_get,
+    async_migrate_entries,
+)
 from homeassistant.const import (
     CONF_ADDRESS,
     CONF_COUNTRY,
@@ -357,19 +361,15 @@ async def async_migrate_entry(hass, entry):
 
     if entry.version == 2:
         ent_reg = async_get(hass)
-        for entity in list(ent_reg.entities.values()):
-            if entity.config_entry_id != entry.entry_id:
-                continue
-            if not ent_reg.entities.get_entry(entity.id):
-                continue
-            trash = UNILED_OPTIONS_ATTRIBUTES
+        for entity in async_entries_for_config_entry(ent_reg, entry.entry_id):
+            trash = list(UNILED_OPTIONS_ATTRIBUTES)
             trash.extend([f"scene.{s}" for s in range(9)])
             for attr in trash:
                 if entity.unique_id.endswith(attr):
-                    _LOGGER.warn(f"Removing redundent entity: {entity.unique_id}")
+                    _LOGGER.warning(f"Removing redundent entity: {entity.unique_id}")
                     ent_reg.async_remove(entity.entity_id)
                     break
-        entry.version = 3
+        hass.config_entries.async_update_entry(entry, version=3)
         _LOGGER.info("Migration to version %s successful", entry.version)
  
     return True

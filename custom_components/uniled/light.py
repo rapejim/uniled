@@ -194,7 +194,7 @@ class UniledLightEntity(
     @property
     def supported_features(self) -> LightEntityFeature:
         """Flag supported features."""
-        self._attr_supported_features = 0
+        self._attr_supported_features = LightEntityFeature(0)
         if self.channel.has(ATTR_EFFECT):
             self._attr_supported_features |= LightEntityFeature.EFFECT
         if self.channel.has(ATTR_TRANSITION):

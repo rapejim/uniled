@@ -202,8 +202,16 @@ class UniledEntity(CoordinatorEntity[UniledUpdateCoordinator]):
     def _async_device_info(
         self, device: UniledDevice, entry: config_entries.ConfigEntry
     ) -> DeviceInfo:
+        connections: set[tuple[str, str]] = set()
+        if device.transport == UNILED_TRANSPORT_NET:
+            if entry.unique_id:
+                connections = {(dr.CONNECTION_NETWORK_MAC, entry.unique_id)}
+        elif device.transport == UNILED_TRANSPORT_BLE:
+            connections = {(dr.CONNECTION_BLUETOOTH, device.address)}
+
         device_info = DeviceInfo(
             identifiers={(DOMAIN, entry.entry_id)},
+            connections=connections,
             name=device.name,
             model=device.master.get(ATTR_UL_INFO_HARDWARE, device.description),
             manufacturer=device.master.get(
@@ -213,14 +221,6 @@ class UniledEntity(CoordinatorEntity[UniledUpdateCoordinator]):
             sw_version=device.master.get(ATTR_UL_INFO_FIRMWARE, None),
             suggested_area=device.master.get(ATTR_UL_SUGGESTED_AREA, None),
         )
-
-        if device.transport == UNILED_TRANSPORT_NET:
-            if entry.unique_id:
-                device_info["connections"] = {
-                    (dr.CONNECTION_NETWORK_MAC, entry.unique_id)
-                }
-        elif device.transport == UNILED_TRANSPORT_BLE:
-            device_info["connections"] = {(dr.CONNECTION_BLUETOOTH, device.address)}
 
         return device_info
 
@@ -282,11 +282,13 @@ class UniledEntity(CoordinatorEntity[UniledUpdateCoordinator]):
         if not (channel_id := self.channel.identity):
             return None
         platform = self.platform
-        # translations = platform.component_translations
-        translations = platform.object_id_platform_translations
+        # Recent HA cores keep the loaded translations on platform.platform_data
+        # instead of on the EntityPlatform itself.
+        source = getattr(platform, "platform_data", platform)
+        translations = getattr(source, "object_id_platform_translations", None) or {}
         name_translation_key = (
             f"component.{platform.platform_name}.entity.channel.{channel_id}.name"
-        )       
+        )
         return translations.get(name_translation_key, self.channel.name)
 
     @property

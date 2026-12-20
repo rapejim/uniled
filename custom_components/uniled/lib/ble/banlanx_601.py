@@ -365,7 +365,7 @@ class BanlanX601(UniledBleModel):
                         ATTR_UL_DEVICE_FORCE_REFRESH: True,
                         ATTR_UL_CHANNELS: channel_id,
                         ATTR_UL_POWER: True if master_power != 0 else False,
-                        ATTR_HA_BRIGHTNESS: cast(int, master_level / channel_id),
+                        ATTR_HA_BRIGHTNESS: int(master_level / channel_id),
                         ATTR_UL_SCENE: BANLANX601_MAX_SCENES,
                         # ATTR_UL_SCENE_SAVE_SELECT: last_save_scene,
                         # ATTR_UL_SCENE_SAVE_BUTTON: False,

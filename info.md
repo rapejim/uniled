@@ -58,7 +58,7 @@
 
 You can install this component through [HACS](https://hacs.xyz/) to easily receive updates.
 
-After installing HACS, visit the HACS _Integrations_ pane and add `https://github.com/monty68/uniled` as an `Integration` by following [these instructions](https://hacs.xyz/docs/faq/custom_repositories/). You'll then be able to install it through the _Integrations_ pane.
+After installing HACS, visit the HACS _Integrations_ pane and add `https://github.com/rapejim/uniled` as an `Integration` by following [these instructions](https://hacs.xyz/docs/faq/custom_repositories/). You'll then be able to install it through the _Integrations_ pane.
 
 ### Manual Installation
 
@@ -100,18 +100,18 @@ If you want to contribute to this please read the [Contribution guidelines](CONT
 - [SleepyNinja](https://github.com/SleepyNinja0o) for the great work deciphering and developing code for Zengge BLE Mesh devices and which has been used as a basis to implement support in UniLED.
 
 ***
-[ha-logo]: https://raw.githubusercontent.com/monty68/uniled/main/docs/img/ha-logo-32x32.png
-[uniled]: https://github.com/monty68/uniled
+[ha-logo]: https://raw.githubusercontent.com/rapejim/uniled/main/docs/img/ha-logo-32x32.png
+[uniled]: https://github.com/rapejim/uniled
 [user_profile]: https://github.com/monty68
 [buymecoffee]: https://www.buymeacoffee.com/monty68
 [buymecoffeebadge]: https://img.shields.io/badge/buy%20me%20a%20coffee-donate-yellow.svg?style=for-the-badge
 [maintenance-shield]: https://img.shields.io/badge/maintainer-Monty-blue.svg?style=for-the-badge
 [hacs]: https://hacs.xyz
 [hacsbadge]: https://img.shields.io/badge/HACS-Custom-orange.svg?style=for-the-badge
-[releases-shield]: https://img.shields.io/github/v/release/monty68/uniled?display_name=release&include_prereleases&style=for-the-badge
-[releases]: https://github.com/monty68/uniled/releases
-[commits-shield]: https://img.shields.io/github/last-commit/monty68/uniled?style=for-the-badge
-[commits]: https://github.com/monty68/uniled/commits/main
-[license]: https://github.com/monty68/uniled/blob/main/LICENSE
-[license-shield]: https://img.shields.io/github/license/monty68/uniled.svg?style=for-the-badge
+[releases-shield]: https://img.shields.io/github/v/release/rapejim/uniled?display_name=release&include_prereleases&style=for-the-badge
+[releases]: https://github.com/rapejim/uniled/releases
+[commits-shield]: https://img.shields.io/github/last-commit/rapejim/uniled?style=for-the-badge
+[commits]: https://github.com/rapejim/uniled/commits/main
+[license]: https://github.com/rapejim/uniled/blob/main/LICENSE
+[license-shield]: https://img.shields.io/github/license/rapejim/uniled.svg?style=for-the-badge
 
